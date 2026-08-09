@@ -11,7 +11,7 @@ export const PERSONAL_INFO = {
   phone: '+91 7318513719',
   github: 'https://github.com/surajwithcode',
   githubUsername: 'surajwithcode',
-  linkedin: 'www.linkedin.com/in/suraj-kumar-chauhan-083b03237',
+  linkedin: 'https://linkedin.com/in/suraj-kumar-chauhan-083b03237',
   linkedinUsername: 'suraj-kumar-chauhan-083b03237',
   location: 'Utter Pradesh, India',
 };
