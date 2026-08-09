@@ -85,7 +85,7 @@ export default function App() {
               Designed as a customizable responsive tech portfolio.
             </p>
             <p className="font-semibold text-slate-500">
-              © {new Date().getFullYear()} Shivam Kumar. All Rights Reserved.
+              © {new Date().getFullYear()} Suraj Kumar Chauhan. All Rights Reserved.
             </p>
           </div>
         </div>
