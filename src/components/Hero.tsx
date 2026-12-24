@@ -44,6 +44,25 @@ export default function Profile() {
   );
 }`;
 
+  // One pass over each line, so a later rule can never match inside an earlier rule's markup.
+  const tokenPattern = /(".*?"|\b(?:import|export|default|function|const|let|return|from|useState|useEffect|React|devInfo|Profile|true|false)\b)/g;
+
+  const colorFor = (token: string) => {
+    if (token.startsWith('"')) return 'text-amber-200';
+    if (/^(import|export|default|function|const|let|return|from)$/.test(token)) return 'text-pink-400';
+    if (/^(useState|useEffect|React)$/.test(token)) return 'text-cyan-400';
+    if (/^(devInfo|Profile)$/.test(token)) return 'text-emerald-400';
+    return 'text-indigo-300';
+  };
+
+  const highlight = (line: string) => {
+    if (line.trim().startsWith('//')) return <span className="text-slate-500">{line}</span>;
+    // split() with a capture group puts the matched tokens at odd positions
+    return line.split(tokenPattern).map((part, i) =>
+      i % 2 === 1 ? <span key={i} className={colorFor(part)}>{part}</span> : part
+    );
+  };
+
   return (
     <section className="relative min-h-screen pt-28 pb-16 flex items-center overflow-hidden bg-slate-50">
       {/* Subtle modern Grid Background */}
@@ -166,28 +185,14 @@ export default function Profile() {
               <div className="p-5 overflow-auto max-h-[350px] leading-relaxed select-none">
                 <pre className="text-slate-400">
                   <code className="text-slate-300">
-                    {codeString.split('\n').map((line, idx) => {
-                      // Coloring code keywords simple highlighting
-                      let coloredLine = line
-                        .replace(/(import|export|default|function|const|let|return|from)/g, '<span class="text-pink-400">$1</span>')
-                        .replace(/(useState|useEffect|React)/g, '<span class="text-cyan-400">$1</span>')
-                        .replace(/(devInfo|Profile)/g, '<span class="text-emerald-400">$1</span>')
-                        .replace(/(".*?")/g, '<span class="text-amber-200">$1</span>')
-                        .replace(/(true|false|skills|fade-in)/g, '<span class="text-indigo-300">$1</span>');
-                        
-                      if (line.trim().startsWith('//')) {
-                        coloredLine = `<span class="text-slate-500">${line}</span>`;
-                      }
-
-                      return (
-                        <div key={idx} className="flex">
-                          <span className="w-6 text-slate-600 text-right select-none pr-3 text-[10px] sm:text-xs">
-                            {idx + 1}
-                          </span>
-                          <span dangerouslySetInnerHTML={{ __html: coloredLine }} />
-                        </div>
-                      );
-                    })}
+                    {codeString.split('\n').map((line, idx) => (
+                      <div key={idx} className="flex">
+                        <span className="w-6 text-slate-600 text-right select-none pr-3 text-[10px] sm:text-xs">
+                          {idx + 1}
+                        </span>
+                        <span className="whitespace-pre">{highlight(line)}</span>
+                      </div>
+                    ))}
                   </code>
                 </pre>
               </div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { X, Printer, Mail, Phone, Github, Linkedin, MapPin, Award, CheckSquare, Download } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS, SKILL_CATEGORIES, EXPERIENCES, EDUCATIONS } from '../data';
+import './resume-print.css';
 
 interface ResumeModalProps {
   onClose: () => void;
@@ -15,7 +16,7 @@ export default function ResumeModal({ onClose }: ResumeModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div id="resume-modal" className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
       
       {/* Dark tint backdrop overlay */}
       <motion.div
@@ -93,7 +94,7 @@ export default function ResumeModal({ onClose }: ResumeModalProps) {
                   {PERSONAL_INFO.name}
                 </h1>
                 <p className="text-md font-semibold font-display text-indigo-700 uppercase tracking-wider">
-                  {PERSONAL_INFO.title} | CSE Graduate (Grad. 2026)
+                  {PERSONAL_INFO.title} | B.Sc (Hons) CS, 2025
                 </p>
                 <p className="text-xs text-slate-500 max-w-lg leading-relaxed pt-1">
                   Future-ready software developer passionate about building scalable web applications, solving real-world problems, and learning new technologies.
@@ -137,7 +138,6 @@ export default function ResumeModal({ onClose }: ResumeModalProps) {
             <div className="space-y-3">
               <h2 className="text-sm font-mono tracking-widest font-bold text-slate-900 uppercase border-b border-slate-300 pb-1 flex items-center justify-between">
                 <span>Education Path</span>
-                <span className="text-[10px] font-medium text-slate-400 font-mono tracking-normal capitalize">Credential verification lock active</span>
               </h2>
               <div className="space-y-3">
                 {EDUCATIONS.map((edu, idx) => (

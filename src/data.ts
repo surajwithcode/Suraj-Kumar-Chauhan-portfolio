@@ -4,16 +4,16 @@ export const PERSONAL_INFO = {
   name: 'Suraj Kumar Chauhan',
   title: 'Software Developer',
   tagline: 'B.sc(hons)cs (2025)',
-  bio: 'I am a Bachelor of Science in Computer Science student passionate about building scalable web applications, solving real-world problems, and learning emerging technologies.',
+  bio: 'I am a Bachelor of Science in Computer Science graduate passionate about building scalable web applications, solving real-world problems, and learning emerging technologies.',
   statusBadge: 'Open to Opportunities & Collaborations',
-  aboutMe: `I am a Bachelor of Science in Computer Science student passionate about building scalable web applications and AI-powered solutions. My expertise includes Core Java, TypeScript, Angular, React, SQL Server, and REST APIs. I enjoy solving real-world problems through clean, efficient code and continuously learning emerging technologies such as Generative AI, RAG, and Cloud Computing. I am seeking opportunities to contribute to innovative software projects while growing as a Full-Stack Software Developer.`,
+  aboutMe: `I am a Bachelor of Science in Computer Science graduate passionate about building scalable web applications and AI-powered solutions. My expertise includes Core Java, TypeScript, Angular, React, SQL Server, and REST APIs. I enjoy solving real-world problems through clean, efficient code and continuously learning emerging technologies such as Generative AI, RAG, and Cloud Computing. I am seeking opportunities to contribute to innovative software projects while growing as a Full-Stack Software Developer.`,
   email: 'chauhansurajkumar988@gmail.com',
   phone: '+91 7318513719',
   github: 'https://github.com/surajwithcode',
   githubUsername: 'surajwithcode',
   linkedin: 'https://linkedin.com/in/suraj-kumar-chauhan-083b03237',
   linkedinUsername: 'suraj-kumar-chauhan-083b03237',
-  location: 'Utter Pradesh, India',
+  location: 'Uttar Pradesh, India',
 };
 
 export const PROJECTS: Project[] = [
@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
       'Custom visual budget limit alerts designed to guide saving goals',
     ],
     liveUrl: '#',
-    githubUrl: 'https://github.com/shivam87573',
+    githubUrl: 'https://github.com/surajwithcode',
     image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=600&auto=format&fit=crop',
   },
   {
@@ -233,7 +233,7 @@ export const EXPERIENCES: Experience[] = [
     duration: 'January 2024 – May 2024',
     location: 'Delhi, India',
     achievements: [
-      'Investigated, debugged, and optimized complex full-stack rendering loops, achieving a noticeabe performance improvement on search views.',
+      'Investigated, debugged, and optimized complex full-stack rendering loops, achieving a noticeable performance improvement on search views.',
       'Maintained solid version cleanliness adhering to standard industry-accepted Git workflows and clean code principles.',
       'Actively collaborated in peer code reviews, integration testing practices, and modular backend structural refactors.',
     ],

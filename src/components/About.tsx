@@ -52,7 +52,7 @@ export default function About() {
                   src={profilePic}
                   alt="Suraj Kumar Chauhan"
                   referrerPolicy="no-referrer"
-                  className="w-150 h-150 object-cover group-hover:scale-102 transition-transform duration-500 rounded-xl"
+                  className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500 rounded-xl"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent" />
               </div>
@@ -87,7 +87,7 @@ export default function About() {
                   <span className="text-xs font-semibold text-slate-400 font-mono tracking-wider uppercase inline-flex items-center gap-1">
                     <GraduationCap className="w-3.5 h-3.5" /> Origin
                   </span>
-                  <p className="text-sm font-medium text-slate-800">BBDU B.sc(Hons)cs Student</p>
+                  <p className="text-sm font-medium text-slate-800">BBDU B.Sc (Hons) CS Graduate</p>
                 </div>
                 <div className="space-y-1">
                   <span className="text-xs font-semibold text-slate-400 font-mono tracking-wider uppercase inline-flex items-center gap-1">

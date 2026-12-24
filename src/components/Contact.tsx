@@ -1,77 +1,44 @@
-import { useState, useEffect, ChangeEvent, FormEvent } from 'react';
-import { Mail, Phone, Github, Linkedin, Send, Trash2, CheckCircle, MessageSquare, Clock } from 'lucide-react';
+import { useState, ChangeEvent, FormEvent } from 'react';
+import { Mail, Phone, Github, Linkedin, Send, CheckCircle } from 'lucide-react';
 import { PERSONAL_INFO } from '../data';
-import { ContactMessage } from '../types';
+import { sendContactMessage } from '../api/contact';
+
+const EMPTY_FORM = { name: '', email: '', subject: '', message: '', website: '' };
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
-
-  const [messages, setMessages] = useState<ContactMessage[]>([]);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [isSending, setIsSending] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
-
-  // Hydrate messages from localStorage
-  useEffect(() => {
-    const saved = localStorage.getItem('shivam_portfolio_messages');
-    if (saved) {
-      try {
-        setMessages(JSON.parse(saved));
-      } catch (e) {
-        console.error(e);
-      }
-    }
-  }, []);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleFormSubmit = (e: FormEvent) => {
+  const handleFormSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setSuccessMessage('');
     setErrorMessage('');
+    setFieldErrors({});
 
-    // Basic Validations
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setErrorMessage('Please fill in name, email, and message details.');
       return;
     }
 
-    const newMessage: ContactMessage = {
-      id: crypto.randomUUID(),
-      name: formData.name,
-      email: formData.email,
-      subject: formData.subject || 'Direct Inquiry',
-      message: formData.message,
-      timestamp: new Date().toLocaleString(),
-    };
+    setIsSending(true);
+    const result = await sendContactMessage(formData);
+    setIsSending(false);
 
-    const updatedMessages = [newMessage, ...messages];
-    setMessages(updatedMessages);
-    localStorage.setItem('shivam_portfolio_messages', JSON.stringify(updatedMessages));
-
-    setIsSubmitted(true);
-    setFormData({
-      name: '',
-      email: '',
-      subject: '',
-      message: '',
-    });
-
-    // Reset status alert after 4 seconds
-    setTimeout(() => {
-      setIsSubmitted(false);
-    }, 4000);
-  };
-
-  const clearMessages = () => {
-    setMessages([]);
-    localStorage.removeItem('shivam_portfolio_messages');
+    if (result.success) {
+      setSuccessMessage(result.message);
+      setFormData(EMPTY_FORM);
+    } else {
+      setErrorMessage(result.message);
+      setFieldErrors(result.errors);
+    }
   };
 
   return (
@@ -171,29 +138,44 @@ export default function Contact() {
           <div className="lg:col-span-7 space-y-8">
             <div className="bg-white border border-slate-200/60 rounded-2xl p-6 sm:p-8 shadow-xs text-left space-y-6">
               <h3 className="font-display font-bold text-lg text-slate-900 border-b border-slate-100 pb-3">
-                Send a Secure Message
+                Send a Message
               </h3>
 
-              {isSubmitted && (
+              {successMessage && (
                 <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-800 flex items-center gap-2 text-sm font-semibold">
                   <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0" />
-                  <span>Message logged! View your item in the Trajectory simulator below.</span>
+                  <span>{successMessage}</span>
                 </div>
               )}
 
               {errorMessage && (
                 <div className="p-4 bg-red-50 border border-red-100 rounded-xl text-red-800 text-xs sm:text-sm font-semibold">
-                  {errorMessage}
+                  <p>{errorMessage}</p>
+                  {Object.values(fieldErrors).map((err) => (
+                    <p key={err}>• {err}</p>
+                  ))}
                 </div>
               )}
 
               <form onSubmit={handleFormSubmit} className="space-y-4">
+                {/* Honeypot: hidden from people, filled by bots */}
+                <input
+                  type="text"
+                  name="website"
+                  value={formData.website}
+                  onChange={handleInputChange}
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className="text-[11px] font-bold font-mono tracking-wider text-slate-400 uppercase">Full Name</label>
                     <input
                       type="text"
                       name="name"
+                      maxLength={100}
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="e.g. Rachel Green"
@@ -205,6 +187,7 @@ export default function Contact() {
                     <input
                       type="email"
                       name="email"
+                      maxLength={150}
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="e.g. rachel@work.co"
@@ -218,6 +201,7 @@ export default function Contact() {
                   <input
                     type="text"
                     name="subject"
+                      maxLength={150}
                     value={formData.subject}
                     onChange={handleInputChange}
                     placeholder="e.g. Summer Internship Opportunity"
@@ -229,6 +213,7 @@ export default function Contact() {
                   <label className="text-[11px] font-bold font-mono tracking-wider text-slate-400 uppercase">Your Message</label>
                   <textarea
                     name="message"
+                      maxLength={2000}
                     value={formData.message}
                     onChange={handleInputChange}
                     rows={4}
@@ -239,62 +224,13 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl transition-all shadow-xs cursor-pointer"
+                  disabled={isSending}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Send Message</span>
+                  <span>{isSending ? 'Sending...' : 'Send Message'}</span>
                 </button>
               </form>
-            </div>
-
-            {/* Recruiter Local Storage Inbox Box */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-left text-slate-300 font-mono text-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <div className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-indigo-400" />
-                  <span className="font-bold text-slate-200">Local Recruiter Inbox</span>
-                  <span className="px-2 py-0.5 bg-indigo-500/20 text-indigo-300 text-[10px] rounded-sm font-semibold">
-                    {messages.length} Records
-                  </span>
-                </div>
-                
-                {messages.length > 0 && (
-                  <button
-                    onClick={clearMessages}
-                    className="p-1 text-slate-500 hover:text-rose-400 transition-colors cursor-pointer"
-                    title="Clear Logged Messages"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
-
-              {messages.length === 0 ? (
-                <div className="py-6 text-center text-slate-600 font-sans font-normal">
-                  <p>Submit the form above to lock a client-side database entry in real time.</p>
-                </div>
-              ) : (
-                <div className="space-y-3.5 max-h-56 overflow-y-auto">
-                  {messages.map((msg) => (
-                    <div key={msg.id} className="p-3 bg-slate-950/70 rounded-lg border border-slate-800 flex flex-col space-y-2">
-                      <div className="flex items-start justify-between border-b border-slate-900 pb-1.5 gap-2">
-                        <div>
-                          <p className="font-bold text-slate-200 text-[11px]">{msg.name}</p>
-                          <p className="text-[10px] text-slate-500 font-mono">{msg.email}</p>
-                        </div>
-                        <div className="flex items-center gap-1 text-[10px] text-indigo-400 shrink-0">
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>{msg.timestamp.split(',')[1] || msg.timestamp}</span>
-                        </div>
-                      </div>
-                      <div className="space-y-1">
-                        <p className="font-bold text-[11px] text-indigo-300">SUBJ: {msg.subject}</p>
-                        <p className="text-slate-400 font-sans leading-relaxed text-xs">{msg.message}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
 
           </div>

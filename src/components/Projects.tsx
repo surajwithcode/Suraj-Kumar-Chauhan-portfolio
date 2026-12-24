@@ -81,7 +81,7 @@ export default function Projects() {
                   
                   {/* Floating Tech Badges */}
                   <div className="absolute top-3 left-3 z-10">
-                    <span className="px-2 py-1 bg-slate-900/90 text-white text-[10px] font-mono rounded-md border border-slate-850">
+                    <span className="px-2 py-1 bg-slate-900/90 text-white text-[10px] font-mono rounded-md border border-slate-800">
                       {project.category}
                     </span>
                   </div>

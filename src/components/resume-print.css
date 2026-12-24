@@ -1,0 +1,15 @@
+/* While the CV is open, print only the CV, not the whole website. */
+@media print {
+  #portfolio-app-root:has(> #resume-modal) {
+    min-height: 0;
+  }
+  #portfolio-app-root:has(> #resume-modal) > :not(#resume-modal) {
+    display: none !important;
+  }
+  #resume-modal {
+    position: static;
+    display: block;
+    overflow: visible;
+    padding: 0;
+  }
+}

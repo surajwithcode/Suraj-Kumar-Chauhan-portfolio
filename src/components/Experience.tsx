@@ -132,7 +132,7 @@ export default function Experience() {
               {/* Decorative block */}
               <div className="mt-8 pt-5 border-t border-slate-200/50 flex justify-between items-center text-xs font-mono text-slate-400">
                 <span>Active Learner</span>
-                <span>CSE 2026</span>
+                <span>B.Sc CS 2025</span>
               </div>
             </div>
           </div>
